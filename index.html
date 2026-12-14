@@ -581,7 +581,7 @@ footer a{color:var(--muted)}
                Keep the input name="EMAIL". Also copy Mailchimp's hidden bot field (name starts with "b_") into the form.
              Google Forms: open the form, "Get pre-filled link", use the .../formResponse URL as action,
                and change the input name to the entry.XXXXXXXX id shown in that link. -->
-        <form id="freeForm" action="https://github.us1.list-manage.com/subscribe/post?u=d75c393128105a02219b062ff&amp;id=917058074c&amp;f_id=0034c9e4f0" method="post" target="_blank" novalidate>
+        <form id="freeForm" action="https://github.us1.list-manage.com/subscribe/post?u=d75c393128105a02219b062ff&amp;id=917058074c&amp;f_id=0034c9e4f0" method="post" novalidate>
           <label class="sr" for="freeEmail">Email address</label>
           <input type="email" id="freeEmail" name="EMAIL" placeholder="you@example.com" autocomplete="email" required>
           <button class="btn gold" type="submit">Send me the PDF</button>
@@ -1105,9 +1105,27 @@ function renderAff2(){
 /* ---------- email form ---------- */
 $("#freeForm").addEventListener("submit",e=>{
   const f=e.currentTarget,msg=$("#freeMsg"),email=$("#freeEmail");
-  if(!email.value||!/^\S+@\S+\.\S+$/.test(email.value)){e.preventDefault();msg.textContent="Please enter a valid email address.";email.focus();return}
-  if((f.getAttribute("action")||"").indexOf("YOUR-")!==-1){e.preventDefault();msg.className="note ok";msg.textContent="Demo mode: connect your Mailchimp or Google Form URL in the form action to start collecting emails.";return}
-  msg.className="note ok";msg.innerHTML='Thanks! Confirm your email in the message from Mailchimp. You can also <a href="Manifest-Karo-21-Day-Tracker.pdf" download>download the PDF now</a>.';
+  e.preventDefault();
+  if(!email.value||!/^\S+@\S+\.\S+$/.test(email.value)){msg.className="note";msg.textContent="Please enter a valid email address.";email.focus();return}
+  const act=f.getAttribute("action")||"";
+  if(act.indexOf("YOUR-")!==-1){msg.className="note ok";msg.textContent="Demo mode: connect your Mailchimp form URL to start collecting emails.";return}
+  const pdf='<a href="Manifest-Karo-21-Day-Tracker.pdf" target="_blank" rel="noopener" download>Download your free 21-day tracker (PDF)</a>';
+  msg.className="note";msg.textContent="One moment...";
+  let done=false;
+  const finish=(ok,text)=>{if(done)return;done=true;msg.className="note ok";msg.innerHTML=(text?text+" ":"")+pdf;if(ok)f.reset()};
+  const cb="mcCb"+Date.now();
+  window[cb]=d=>{
+    const t=(d&&d.msg||"").toLowerCase();
+    if(d&&d.result==="success")finish(true,"Thanks! Check your inbox to confirm your email.");
+    else if(t.indexOf("already subscribed")!==-1)finish(true,"You are already on the list.");
+    else finish(false,"We could not add your email, but here is your PDF anyway.");
+  };
+  const params=new URLSearchParams(new FormData(f));params.set("c",cb);
+  const sc=document.createElement("script");
+  sc.src=act.replace("/subscribe/post?","/subscribe/post-json?")+"&"+params.toString();
+  sc.onerror=()=>finish(false,"We could not reach the mailing list, but here is your PDF anyway.");
+  document.body.appendChild(sc);
+  setTimeout(()=>finish(false,"Your signup may be slow, but here is your PDF."),8000);
 });
 
 /* ---------- actions ---------- */
