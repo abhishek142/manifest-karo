@@ -369,6 +369,7 @@ footer a{color:var(--muted)}
       Manifest Karo
     </a>
     <nav aria-label="Site sections">
+      <a href="#printable">Free printable</a>
       <a href="#about">About</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -568,7 +569,7 @@ footer a{color:var(--muted)}
     </div>
 
     <!-- ============ FREE PRINTABLE ============ -->
-    <section class="section" id="printable" hidden aria-labelledby="hFree">
+    <section class="section" id="printable" aria-labelledby="hFree">
       <div class="free">
         <div>
           <p class="eyebrow">Free printable</p>
@@ -580,11 +581,11 @@ footer a{color:var(--muted)}
                Keep the input name="EMAIL". Also copy Mailchimp's hidden bot field (name starts with "b_") into the form.
              Google Forms: open the form, "Get pre-filled link", use the .../formResponse URL as action,
                and change the input name to the entry.XXXXXXXX id shown in that link. -->
-        <form id="freeForm" action="https://YOUR-MAILCHIMP-OR-GOOGLE-FORM-URL" method="post" target="_blank" novalidate>
+        <form id="freeForm" action="https://github.us1.list-manage.com/subscribe/post?u=d75c393128105a02219b062ff&amp;id=917058074c&amp;f_id=0034c9e4f0" method="post" target="_blank" novalidate>
           <label class="sr" for="freeEmail">Email address</label>
           <input type="email" id="freeEmail" name="EMAIL" placeholder="you@example.com" autocomplete="email" required>
           <button class="btn gold" type="submit">Send me the PDF</button>
-          <!-- Mailchimp bot field goes here, hidden -->
+          <div style="position:absolute;left:-5000px" aria-hidden="true"><input type="text" name="b_d75c393128105a02219b062ff_917058074c" tabindex="-1" value=""></div>
         </form>
         <p class="note" id="freeMsg">No spam. Unsubscribe any time. Your email goes to my mailing list provider, not stored on this site.</p>
       </div>
@@ -639,7 +640,7 @@ footer a{color:var(--muted)}
   <footer>
     <p class="priv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Privacy: your entries are saved to your private account and only you can read them. <a href="#privacy">Read the privacy policy</a>.</span></p>
     <p>Product links on this site go to Amazon.in and are affiliate links. As an Amazon Associate, I earn from qualifying purchases: if you buy through them, I may earn a small commission at no extra cost to you. Manifest Karo is for inspiration and habit-building, not professional advice.</p>
-    <nav aria-label="Footer"><a href="#privacy">Privacy</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
+    <nav aria-label="Footer"><a href="#privacy">Privacy</a><a href="#printable">Free printable</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
     <p>&copy; <span id="yr"></span> Manifest Karo</p>
   </footer>
 </div>
@@ -1106,7 +1107,7 @@ $("#freeForm").addEventListener("submit",e=>{
   const f=e.currentTarget,msg=$("#freeMsg"),email=$("#freeEmail");
   if(!email.value||!/^\S+@\S+\.\S+$/.test(email.value)){e.preventDefault();msg.textContent="Please enter a valid email address.";email.focus();return}
   if((f.getAttribute("action")||"").indexOf("YOUR-")!==-1){e.preventDefault();msg.className="note ok";msg.textContent="Demo mode: connect your Mailchimp or Google Form URL in the form action to start collecting emails.";return}
-  msg.className="note ok";msg.textContent="Check your inbox. The PDF is on its way.";
+  msg.className="note ok";msg.innerHTML='Thanks! Confirm your email in the message from Mailchimp. You can also <a href="Manifest-Karo-21-Day-Tracker.pdf" download>download the PDF now</a>.';
 });
 
 /* ---------- actions ---------- */
