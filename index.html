@@ -1116,7 +1116,7 @@ $("#freeForm").addEventListener("submit",e=>{
   const cb="mcCb"+Date.now();
   window[cb]=d=>{
     const t=(d&&d.msg||"").toLowerCase();
-    if(d&&d.result==="success")finish(true,"Thanks! Check your inbox to confirm your email.");
+    if(d&&d.result==="success")finish(true,"Thanks for joining!");
     else if(t.indexOf("already subscribed")!==-1)finish(true,"You are already on the list.");
     else finish(false,"We could not add your email, but here is your PDF anyway.");
   };
